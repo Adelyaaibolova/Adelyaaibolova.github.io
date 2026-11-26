@@ -15,34 +15,34 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e85a45">
+<meta name="theme-color" content="#13213d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Silkscreen&family=Golos+Text:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: studio-grade one-pager on a 12-column grid. One bold gesture (the name in a
    variable face that responds to the cursor); the work itself is the centrepiece: an index of
    projects with cursor previews and a detail drawer per project. */
 :root{
-  --bg:#f4f2ee;
-  --surface:#ffffff;
-  --ink:#141110;
-  --muted:#66605b;
-  --line:#e0dcd5;
-  --accent:#e85a45;        /* coral, from the woven café chair */
-  --accent-ink:#c13e2b;    /* darker coral for small text */
-  --accent-soft:#fbe3dc;
-  --contact-bg:#c94a35;
+  --bg:#f5efe4;            /* ivory */
+  --surface:#fbf8f2;
+  --ink:#13213d;           /* navy */
+  --muted:#5b6478;
+  --line:#e2d9c8;
+  --accent:#b3263a;        /* crimson: at most a few touches per screen */
+  --accent-ink:#a32135;
+  --accent-soft:#f3dcdc;
+  --contact-bg:#13213d;
   --on-accent:#ffffff;
-  --display:"Bricolage Grotesque","Golos Text","Helvetica Neue",Arial,sans-serif;
-  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --display:"Newsreader","PT Serif",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0f0d0c;--surface:#1a1715;--ink:#f1eeea;--muted:#a59d96;--line:#2e2926;--accent:#ff7a63;--accent-ink:#ff8f7a;--accent-soft:#3a1f19;--contact-bg:#a8392a;--on-accent:#0f0d0c;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#0e1830;--surface:#15213d;--ink:#f2ece0;--muted:#a3adc2;--line:#263354;--accent:#e8707e;--accent-ink:#f08a96;--accent-soft:#3a1f2a;--contact-bg:#15213d;--on-accent:#0e1830;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#0f0d0c;--surface:#1a1715;--ink:#f1eeea;--muted:#a59d96;--line:#2e2926;--accent:#ff7a63;--accent-ink:#ff8f7a;--accent-soft:#3a1f19;--contact-bg:#a8392a;--on-accent:#0f0d0c;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0e1830;--surface:#15213d;--ink:#f2ece0;--muted:#a3adc2;--line:#263354;--accent:#e8707e;--accent-ink:#f08a96;--accent-soft:#3a1f2a;--contact-bg:#15213d;--on-accent:#0e1830;color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -73,11 +73,11 @@ img{max-width:100%;display:block}
 @media (max-width:900px){.hero-text,.hero-fig{grid-column:1/-1}.hero-fig{max-width:360px}}
 .kicker{color:var(--muted);margin-bottom:22px;display:flex;gap:14px;flex-wrap:wrap}
 .kicker span+span::before{content:"/";margin-right:14px;opacity:.4}
-h1.name{margin:0;font-family:var(--display);font-size:clamp(60px,11.5vw,164px);line-height:.86;letter-spacing:-.045em;font-weight:600;
-  font-variation-settings:"wght" 600,"wdth" 100,"opsz" 96;user-select:none;cursor:default}
+h1.name{margin:0;font-family:var(--display);font-size:clamp(60px,11vw,156px);line-height:.9;letter-spacing:-.03em;font-weight:500;
+  font-variation-settings:"wght" 500,"opsz" 72;user-select:none;cursor:default}
 h1.name .w{display:block;white-space:nowrap}
 h1.name .l{display:inline-block;transition:font-variation-settings .35s cubic-bezier(.2,.7,.2,1)}
-h1.name .w:last-child{color:var(--accent)}
+h1.name .w:last-child::after{content:".";color:var(--accent)}
 .statement{font:400 clamp(20px,2.1vw,26px)/1.4 var(--body);max-width:36ch;margin:32px 0 0;text-wrap:balance}
 .statement b{font-weight:600}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
@@ -88,7 +88,7 @@ h1.name .w:last-child{color:var(--accent)}
 .btn svg{width:16px;height:16px;transition:transform .2s}
 .btn:hover svg{transform:translateX(3px)}
 
-.photo{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--surface);display:block;box-shadow:18px 18px 0 -2px var(--accent)}
+.photo{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--surface);display:block;box-shadow:0 0 0 8px var(--bg),0 0 0 9px var(--ink)}
 
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .photo:hover img{transform:scale(1.03)}
@@ -102,7 +102,7 @@ h1.name .w:last-child{color:var(--accent)}
 .numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--ink)}
 .numbers div{padding:22px 20px 22px 0}
 .numbers div+div{border-left:1px solid var(--line);padding-left:20px}
-.numbers b{display:block;font:600 clamp(30px,3.6vw,48px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.numbers b{display:block;font:500 clamp(32px,3.8vw,52px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .numbers span{color:var(--muted);display:block;margin-top:8px}
 @media (max-width:720px){.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.numbers div:nth-child(3){border-left:0;padding-left:0}.numbers div:nth-child(n+3){border-top:1px solid var(--line)}}
 
@@ -113,8 +113,8 @@ section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:8px}
 .sec-label .n{color:var(--accent-ink);margin-right:10px}
 .sec-body{grid-column:4/13;min-width:0}
 @media (max-width:900px){.sec-label,.sec-body{grid-column:1/-1}}
-h2{font:600 clamp(36px,5.2vw,68px)/1 var(--display);letter-spacing:-.035em;margin:0 0 36px;text-wrap:balance;max-width:20ch}
-h2 em{font-style:normal;color:var(--accent)}
+h2{font:500 clamp(36px,5vw,64px)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 36px;text-wrap:balance;max-width:20ch}
+h2 em{font-style:italic;color:var(--accent)}
 
 /* project index */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
@@ -125,9 +125,9 @@ h2 em{font-style:normal;color:var(--accent)}
 .plist{border-top:1px solid var(--ink)}
 .proj{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 170px 44px;gap:20px;align-items:center;padding:28px 12px;border:0;border-bottom:1px solid var(--line);
   background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;position:relative;isolation:isolate;transition:color .3s}
-.proj::before{content:"";position:absolute;inset:0;background:var(--accent);clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.proj::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1);z-index:-1}
 .proj:hover::before,.proj:focus-visible::before{clip-path:inset(0)}
-.proj:hover,.proj:focus-visible{color:var(--on-accent)}
+.proj:hover,.proj:focus-visible{color:var(--bg)}
 .proj:hover .muted,.proj:focus-visible .muted{color:inherit;opacity:.82}
 .proj .idx{font:500 13px/1 var(--mono);font-variant-numeric:tabular-nums}
 .proj .pt{display:block;font:600 clamp(23px,2.8vw,36px)/1.05 var(--display);letter-spacing:-.03em;margin:0;text-wrap:balance}
@@ -246,9 +246,9 @@ body.lock{overflow:hidden}
 .card li small{color:var(--muted);font:400 12px/1.8 var(--mono);text-align:right}
 
 /* contact */
-.contact{background:var(--contact-bg);color:#fff;border-radius:28px;padding:clamp(32px,6vw,80px);margin:0 0 32px;position:relative;overflow:hidden}
-.contact::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;aspect-ratio:1;border-radius:50%;background:#ffffff1f}
-.contact::before{content:"";position:absolute;left:-80px;bottom:-140px;width:280px;aspect-ratio:1;border-radius:50%;background:var(--accent);opacity:.55}
+.contact{background:var(--contact-bg);color:#f5efe4;border-radius:20px;border:1px solid var(--line);padding:clamp(32px,6vw,80px);margin:0 0 32px;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-140px;top:-140px;width:380px;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff1f}
+.contact::before{content:"";position:absolute;left:0;top:0;width:64px;height:4px;background:var(--accent)}
 .contact>*{position:relative;z-index:1}
 .contact .mono{opacity:.6}
 .contact h2{font-size:clamp(44px,8vw,112px);margin:16px 0 18px;max-width:none}
@@ -273,12 +273,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 .sec-label{align-self:start;position:sticky;top:24px}
 @media (max-width:900px){.sec-label{position:static}}
 @media (prefers-reduced-motion:no-preference){
-  .rv{opacity:0;transform:translateY(22px);filter:blur(3px);
+  .rv{opacity:0;transform:translateY(12px);
       transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1),filter .7s ease;transition-delay:var(--d,0s)}
-  .rv.pop{transform:translateY(16px) scale(.97)}
-  .rv.side{transform:translateX(-18px)}
+  .rv.pop{transform:translateY(12px)}
+  .rv.side{transform:translateY(12px)}
   .rv.in{opacity:1;transform:none;filter:none}
-  h2.rvh .wd{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 45ms)}
+  h2.rvh .wd{display:inline-block;opacity:0;transform:translateY(.2em);transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * 35ms)}
   h2.rvh.in .wd{opacity:1;transform:none}
   .proj.rv.in::after,.row.rv.in::after{animation:sweep 1.1s cubic-bezier(.7,0,.2,1) var(--d,0s) both}
   .proj::after,.row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
@@ -296,11 +296,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 .bands{margin:clamp(48px,7vw,88px) 0 0;display:grid;gap:0;overflow:hidden}
 .band{overflow:hidden;white-space:nowrap;padding:16px 0}
 .band .track{display:inline-flex;gap:40px;will-change:transform}
-.band span{display:inline-flex;align-items:center;gap:40px;font:600 clamp(28px,4.4vw,58px)/1 var(--display);letter-spacing:-.03em}
-.band span::after{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.5}
+.band span{display:inline-flex;align-items:center;gap:40px;font:italic 400 clamp(24px,3vw,38px)/1 var(--display);letter-spacing:-.01em}
+.band span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.6}
 .band span i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;opacity:.6;align-self:flex-start;margin:4px 0 0 -30px}
-.b1{background:var(--accent);color:#fff;transform:rotate(-1.2deg) scale(1.02)}
-.b2{color:var(--ink);border-block:1px solid var(--line);margin-top:-6px}
+.b1{color:var(--ink);border-block:1px solid var(--line)}
+.b1 span:nth-child(5n+1){color:var(--accent)}
+.b2{display:none}
 .b2 span:nth-child(3n+1){color:var(--accent)}
 
 /* the frog that sits on the portrait and follows the cursor with its eyes */
@@ -355,7 +356,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   .hero-fig .photo{grid-column:1;grid-row:1}
   .hero-fig .fig-cap{grid-column:1;grid-row:2;margin-top:6px}
   .now{display:block;grid-column:2;grid-row:1 / span 2}
-  .photo{box-shadow:12px 12px 0 -2px var(--accent)}
+  .photo{box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ink)}
 }
 @media (max-width:560px){
   .hero-fig{grid-template-columns:1fr}
@@ -386,8 +387,8 @@ body{transition:background-color .4s ease,color .4s ease}
 .game-tabs button[aria-selected="true"]{color:var(--ink);background:var(--bg);border-color:var(--line)}
 .game-tabs .new{background:var(--accent-ink);color:#fff;font-size:10px;padding:4px 7px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
 .gi{width:18px;height:18px;display:inline-block;background-repeat:no-repeat;background-size:contain;image-rendering:pixelated}
-.gi.leap{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff7a63' d='M1 0h1v1H1zM4 0h1v1H4zM0 1h6v3H0zM0 4h1v1H0zM5 4h1v1H5zM1 5h1v1H1zM4 5h1v1H4z'/%3E%3C/svg%3E")}
-.gi.maze{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23e85a45' d='M0 0h7v1H0zM0 6h7v1H0zM0 0h1v7H0zM6 0h1v7H6zM2 2h3v1H2zM2 2h1v3H2zM4 4h1v2H4z'/%3E%3C/svg%3E")}
+.gi.leap{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23c8374a' d='M1 0h1v1H1zM4 0h1v1H4zM0 1h6v3H0zM0 4h1v1H0zM5 4h1v1H5zM1 5h1v1H1zM4 5h1v1H4z'/%3E%3C/svg%3E")}
+.gi.maze{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23b3263a' d='M0 0h7v1H0zM0 6h7v1H0zM0 0h1v7H0zM6 0h1v7H6zM2 2h3v1H2zM2 2h1v3H2zM4 4h1v2H4z'/%3E%3C/svg%3E")}
 #maze{display:block;width:100%;height:400px;cursor:pointer;touch-action:none;outline:none}
 #maze[hidden],#game[hidden]{display:none}
 #maze:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
@@ -608,12 +609,12 @@ body{transition:background-color .4s ease,color .4s ease}
         <h2 data-i18n-html="h2Play">Help the frog <em>leap the lexicon.</em></h2>
         <div class="game-wrap">
           <div class="game-tabs" role="tablist" aria-label="Game mode">
-            <button type="button" role="tab" data-mode="leap" aria-selected="true"><i class="gi leap" aria-hidden="true"></i><span data-i18n="modeLeap">Leap</span></button>
-            <button type="button" role="tab" data-mode="maze" aria-selected="false"><i class="gi maze" aria-hidden="true"></i><span data-i18n="modeMaze">Lexicon maze</span><b class="new mono">New</b></button>
+            <button type="button" role="tab" data-mode="maze" aria-selected="true"><i class="gi maze" aria-hidden="true"></i><span data-i18n="modeMaze">Lexicon maze</span></button>
+            <button type="button" role="tab" data-mode="leap" aria-selected="false"><i class="gi leap" aria-hidden="true"></i><span data-i18n="modeLeap">Leap</span></button>
           </div>
-          <canvas id="game" tabindex="0" aria-label="Frog game. Press Space, the up arrow, click or tap to jump over the stacks of dictionaries."></canvas>
-          <canvas id="maze" tabindex="0" hidden aria-label="Lexicon maze. Move the frog with the arrow keys, WASD or by swiping, and collect every letter to spell a word."></canvas>
-          <div class="game-bar mono"><span id="gameHelp" data-i18n="gameBar">Space / ↑ / tap to jump · hold for a higher leap</span><span id="gameHi">Best 0</span></div>
+          <canvas id="game" tabindex="0" hidden aria-label="Frog game. Press Space, the up arrow, click or tap to jump over the stacks of dictionaries."></canvas>
+          <canvas id="maze" tabindex="0" aria-label="Lexicon maze. Move the frog with the arrow keys, WASD or by swiping, and collect every letter to spell a word."></canvas>
+          <div class="game-bar mono"><span id="gameHelp" data-i18n="gameBarMaze">Arrows / WASD / swipe to move · collect every letter</span><span id="gameHi" hidden>Best 0</span></div>
         </div>
       </div>
     </div>
@@ -1077,7 +1078,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       letters.forEach(l => {
         const b = l.getBoundingClientRect();
         const t = Math.max(0, 1 - Math.hypot(e.clientX - (b.left + b.width/2), e.clientY - (b.top + b.height/2)) / 320);
-        l.style.fontVariationSettings = `"wght" ${Math.round(260 + 540*t)}, "wdth" ${Math.round(100 - 22*t)}, "opsz" 96`;
+        l.style.fontVariationSettings = `"wght" ${Math.round(400 + 300*t)}, "opsz" 72`;
       });
     });
   }, {passive:true});
@@ -1285,16 +1286,17 @@ $("#copyMail").addEventListener("click", async () => {
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   let W = 0, H = 260, dpr = 1, C = {};
   const theme = () => { C = { ink:css("--ink"), muted:css("--muted"), line:css("--line"), surf:css("--surface"), acc:css("--accent") }; };
-  const FROG = "#ff7a63", FROG_D = "#d84a35", FROG_L = "#ffd0c4";
+  const FROG = "#c8374a", FROG_D = "#8f1d2c", FROG_L = "#f3d3d6";
   const resize = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); theme(); };
   addEventListener("resize", resize); resize();
+  window.__leapResize = resize;
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", theme);
 
   /* pixel frog, 12 x 10, P = 4px */
   const P = 5;
   const BODY = ["..GG....GG..",".GWWG..GWWG.",".GWKG..GWKG.","GGGGGGGGGGGG","GGGGGGGGGGGG","GGDDDDDDDDGG","GGGGGGGGGGGG",".GGLLLLLLGG."];
   const LEGS = { a:["GG.GG..GG.GG","G...G..G...G"], b:[".GG.G..G.GG.","..G.G..G.G.."], jump:["GG........GG","G..........G"] };
-  const COL = { G:FROG, D:FROG_D, L:FROG_L, W:"#ffffff", K:"#141110" };
+  const COL = { G:FROG, D:FROG_D, L:FROG_L, W:"#ffffff", K:"#13213d" };
   const BLINK = ["..GG....GG..",".GGGG..GGGG.",".GKKG..GKKG."];
   const DEAD  = ["..GG....GG..",".GKWG..GKWG.",".GWKG..GWKG."];
   function drawFrog(x, y, legs, sx = 1, sy = 1, eyes) {
@@ -1406,19 +1408,19 @@ $("#copyMail").addEventListener("click", async () => {
     /* particles */
     parts.forEach(p => { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= .02 * dt; ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); });
     parts = parts.filter(p => p.life > 0 && p.y < H + 20); ctx.globalAlpha = 1;
-    pops.forEach(p => { p.y -= .6 * dt; p.life -= .015 * dt; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = C.acc; ctx.font = `700 ${28 + (1 - p.life) * 14}px "Bricolage Grotesque", "Golos Text", sans-serif`; ctx.textAlign = "center"; ctx.fillText(p.txt, p.x, p.y); ctx.textAlign = "left"; });
+    pops.forEach(p => { p.y -= .6 * dt; p.life -= .015 * dt; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = C.acc; ctx.font = `700 ${28 + (1 - p.life) * 14}px "Newsreader", "PT Serif", serif`; ctx.textAlign = "center"; ctx.fillText(p.txt, p.x, p.y); ctx.textAlign = "left"; });
     pops = pops.filter(p => p.life > 0); ctx.globalAlpha = 1;
     ctx.restore();
 
     /* HUD */
-    ctx.fillStyle = C.ink; ctx.font = `500 13px "JetBrains Mono", monospace`; ctx.textAlign = "right";
+    ctx.fillStyle = C.ink; ctx.font = `500 13px "IBM Plex Mono", monospace`; ctx.textAlign = "right";
     ctx.fillText(String(Math.floor(score)).padStart(5, "0"), W - 18, 22);
     ctx.fillStyle = C.muted; ctx.fillText("HI " + String(best).padStart(5, "0"), W - 90, 22); ctx.textAlign = "left";
     if (state !== "run") {
       ctx.textAlign = "center"; ctx.fillStyle = C.ink;
-      ctx.font = `600 ${W < 500 ? 22 : 30}px "Bricolage Grotesque", "Golos Text", sans-serif`;
+      ctx.font = `600 ${W < 500 ? 22 : 30}px "Newsreader", "PT Serif", serif`;
       ctx.fillText(state === "idle" ? T("gIdle") : T("gOver").replace("{n}", Math.floor(score)), W / 2, H / 2 - 28);
-      ctx.font = `500 12px "JetBrains Mono", monospace`; ctx.fillStyle = C.muted;
+      ctx.font = `500 12px "IBM Plex Mono", monospace`; ctx.fillStyle = C.muted;
       ctx.fillText(state === "idle" ? T("gIdle2") : T("gOver2"), W / 2, H / 2);
       ctx.textAlign = "left";
     }
@@ -1455,11 +1457,11 @@ $("#copyMail").addEventListener("click", async () => {
   const svg = document.getElementById("watchSvg"), btn = document.getElementById("watcher"), bub = document.getElementById("bubble");
   const P = 6, NS = "http://www.w3.org/2000/svg";
   const ROWS = ["..GG....GG..",".GWWG..GWWG.",".GWWG..GWWG.","GGGGGGGGGGGG","GGGGGGGGGGGG","GGDDDDDDDDGG","GGGGGGGGGGGG",".GGLLLLLLGG.","GG.GG..GG.GG","G...G..G...G"];
-  const COL = { G:"#ff7a63", D:"#d84a35", L:"#ffd0c4", W:"#ffffff" };
+  const COL = { G:"#c8374a", D:"#8f1d2c", L:"#f3d3d6", W:"#ffffff" };
   const rect = (x, y, w, h, fill, cls) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("fill", fill); if (cls) r.setAttribute("class", cls); svg.appendChild(r); return r; };
   ROWS.forEach((row, j) => [...row].forEach((c, i) => { if (c !== ".") rect(i * P, j * P, P, P, COL[c]); }));
   const eyes = [{ x: 2 * P, y: P }, { x: 8 * P, y: P }].map(e => ({ ...e, pupil: rect(e.x, e.y, P, P, "#141110") }));
-  eyes.forEach(e => rect(e.x - P, e.y, 3 * P, 2 * P, "#ff7a63", "lid"));
+  eyes.forEach(e => rect(e.x - P, e.y, 3 * P, 2 * P, "#c8374a", "lid"));
   let tx = 0, ty = 0, cx = 0, cy = 0;
   const aim = (mx, my) => {
     const r = svg.getBoundingClientRect(); const ex = r.left + r.width / 2, ey = r.top + r.height * .25;
@@ -1529,7 +1531,7 @@ $("#copyMail").addEventListener("click", async () => {
   /* frog sprite (same frog as everywhere on the site) */
   const ROWS = ["..GG....GG..",".GWWG..GWWG.",".GWKG..GWKG.","GGGGGGGGGGGG","GGGGGGGGGGGG","GGDDDDDDDDGG","GGGGGGGGGGGG",".GGLLLLLLGG.","GG.GG..GG.GG","G...G..G...G"];
   const HAPPY = ["..GG....GG..",".GKKG..GKKG.",".GWWG..GWWG."];
-  const COL = { G:"#ff7a63", D:"#d84a35", L:"#ffd0c4", W:"#ffffff", K:"#141110" };
+  const COL = { G:"#c8374a", D:"#8f1d2c", L:"#f3d3d6", W:"#ffffff", K:"#13213d" };
 
   let cols, rows, CELL, ox, oy, walls, letters, word, wi = -1, frog, state, t0, elapsed, solved = 0, parts = [], flies = [], cardT = 0, queue = null, best = null;
   try { solved = +localStorage.getItem("mazeWords") || 0; best = +localStorage.getItem("mazeBest") || null; } catch(e) {}
@@ -1602,7 +1604,7 @@ $("#copyMail").addEventListener("click", async () => {
         state = "done"; elapsed = (performance.now() - t0) / 1000; solved++;
         if (!best || elapsed < best) best = elapsed;
         try { localStorage.setItem("mazeWords", solved); localStorage.setItem("mazeBest", best); } catch(e) {}
-        setTimeout(() => burst(W / 2, H / 2, 70, [C.acc, "#ffd166", "#06d6a0", "#4d8bff", "#ffd0c4"], 11), 350);
+        setTimeout(() => burst(W / 2, H / 2, 70, [C.acc, "#ffd166", "#06d6a0", "#4d8bff", "#f3d3d6"], 11), 350);
       }
     }
   }
@@ -1647,7 +1649,7 @@ $("#copyMail").addEventListener("click", async () => {
     ctx.strokeStyle = filled ? C.acc : C.line; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, s, s, 6) : ctx.rect(x, y, s, s); filled ? ctx.fill() : ctx.stroke();
     ctx.restore();
-    if (ch) { ctx.fillStyle = filled ? "#fff" : C.ink; ctx.font = `700 ${Math.round(s * .55)}px "JetBrains Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ch, x + s / 2, y + s / 2 + 1); }
+    if (ch) { ctx.fillStyle = filled ? "#fff" : C.ink; ctx.font = `700 ${Math.round(s * .55)}px "IBM Plex Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ch, x + s / 2, y + s / 2 + 1); }
   }
   const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, "0"); return m ? `${m}:${r}` : `${r.replace(/^0(?=\d\.)/, "")} s`; };
 
@@ -1666,7 +1668,7 @@ $("#copyMail").addEventListener("click", async () => {
 
     /* HUD */
     ctx.textBaseline = "middle";
-    ctx.font = `500 11px "JetBrains Mono", monospace`; ctx.fillStyle = C.muted; ctx.textAlign = "left";
+    ctx.font = `500 11px "IBM Plex Mono", monospace`; ctx.fillStyle = C.muted; ctx.textAlign = "left";
     ctx.fillText(`${word.l} · ${T_(LANGNAME[word.l]).toUpperCase()}`, 16, 16);
     ctx.textAlign = "right";
     const time = state === "play" ? (now - t0) / 1000 : state === "done" ? elapsed : 0;
@@ -1718,9 +1720,9 @@ $("#copyMail").addEventListener("click", async () => {
       ctx.fillStyle = C.surf; ctx.globalAlpha = .9; const bw = Math.min(W - 40, 420);
       ctx.fillRect(W / 2 - bw / 2, oy + rows * CELL / 2 - 34, bw, 68); ctx.globalAlpha = 1;
       ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.strokeRect(W / 2 - bw / 2, oy + rows * CELL / 2 - 34, bw, 68);
-      ctx.textAlign = "center"; ctx.fillStyle = C.ink; ctx.font = `600 ${W < 520 ? 16 : 19}px "Bricolage Grotesque", "Golos Text", sans-serif`;
+      ctx.textAlign = "center"; ctx.fillStyle = C.ink; ctx.font = `600 ${W < 520 ? 16 : 19}px "Newsreader", "PT Serif", serif`;
       ctx.fillText(T_("mIdle"), W / 2, oy + rows * CELL / 2 - 9);
-      ctx.fillStyle = C.muted; ctx.font = `500 11px "JetBrains Mono", monospace`;
+      ctx.fillStyle = C.muted; ctx.font = `500 11px "IBM Plex Mono", monospace`;
       ctx.fillText(T_("mIdle2"), W / 2, oy + rows * CELL / 2 + 15);
     }
 
@@ -1732,17 +1734,17 @@ $("#copyMail").addEventListener("click", async () => {
       ctx.fillStyle = C.acc; ctx.fillRect(x + 7, y + 7, bw, bh);
       ctx.fillStyle = C.surf; ctx.fillRect(x, y, bw, bh);
       ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.strokeRect(x, y, bw, bh);
-      ctx.textAlign = "left"; ctx.fillStyle = C.accInk; ctx.font = `500 11px "JetBrains Mono", monospace`;
+      ctx.textAlign = "left"; ctx.fillStyle = C.accInk; ctx.font = `500 11px "IBM Plex Mono", monospace`;
       ctx.fillText(`${word.l} · ${T_(LANGNAME[word.l]).toUpperCase()}`, x + 22, y + 26);
       ctx.textAlign = "right"; ctx.fillStyle = C.muted;
       ctx.fillText(T_("mSolved").replace("{t}", fmt(elapsed)).toUpperCase(), x + bw - 22, y + 26);
-      ctx.textAlign = "left"; ctx.fillStyle = C.ink; ctx.font = `700 ${W < 520 ? 38 : 48}px "Bricolage Grotesque", "Golos Text", sans-serif`;
+      ctx.textAlign = "left"; ctx.fillStyle = C.ink; ctx.font = `700 ${W < 520 ? 38 : 48}px "Newsreader", "PT Serif", serif`;
       ctx.fillText(word.w, x + 22, y + 74);
       const hw = ctx.measureText(word.w).width;
-      ctx.fillStyle = C.muted; ctx.font = `italic 400 17px "Hanken Grotesk", sans-serif`; ctx.fillText(T_("mPos"), x + 30 + hw, y + 80);
-      ctx.fillStyle = C.ink; ctx.font = `400 17px "Hanken Grotesk", sans-serif`;
+      ctx.fillStyle = C.muted; ctx.font = `italic 400 17px "IBM Plex Sans", sans-serif`; ctx.fillText(T_("mPos"), x + 30 + hw, y + 80);
+      ctx.fillStyle = C.ink; ctx.font = `400 17px "IBM Plex Sans", sans-serif`;
       wrap(L(word.g), x + 22, y + 118, bw - 44, 22);
-      ctx.fillStyle = C.muted; ctx.font = `500 11px "JetBrains Mono", monospace`; ctx.textAlign = "right";
+      ctx.fillStyle = C.muted; ctx.font = `500 11px "IBM Plex Mono", monospace`; ctx.textAlign = "right";
       ctx.fillText(T_("mNext"), x + bw - 22, y + bh - 20);
       ctx.globalAlpha = 1;
     }
@@ -1769,7 +1771,8 @@ $("#copyMail").addEventListener("click", async () => {
 
 /* game mode tabs */
 (() => {
-  window.__gameMode = "leap";
+  window.__gameMode = "maze";
+  window.__mazeStart && window.__mazeStart();
   const leap = document.getElementById("game"), maze = document.getElementById("maze"), help = document.getElementById("gameHelp"), hi = document.getElementById("gameHi");
   document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
     const m = b.dataset.mode; if (m === window.__gameMode) return;
@@ -1777,7 +1780,7 @@ $("#copyMail").addEventListener("click", async () => {
     leap.hidden = m !== "leap"; maze.hidden = m !== "maze"; hi.hidden = m !== "leap";
     help.dataset.i18n = m === "maze" ? "gameBarMaze" : "gameBar"; help.textContent = T(help.dataset.i18n);
     if (m === "maze") { window.__gameMode = "maze"; window.__mazeStart(); maze.focus({preventScroll:true}); }
-    else { window.__gameMode = "leap"; leap.focus({preventScroll:true}); }
+    else { window.__gameMode = "leap"; window.__leapResize && window.__leapResize(); leap.focus({preventScroll:true}); }
     b.querySelector(".new")?.remove();
   }));
 })();
