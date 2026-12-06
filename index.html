@@ -411,6 +411,12 @@ body{transition:background-color .4s ease,color .4s ease}
 .tl-img{height:30px;width:30px;object-fit:contain;border-radius:6px}
 .tl-img.wide{width:auto;height:26px;border-radius:4px}
 .tl-mono{height:30px;min-width:30px;padding:0 7px;display:inline-grid;place-items:center;border-radius:6px;font:700 11px/1 var(--mono);letter-spacing:.02em;color:#fff;background:var(--accent-ink)}
+
+.srv.big{grid-column:1/-1}
+.srv b + span{color:var(--muted);font-size:15px}
+.srv-pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;color:var(--ink);font-size:15px}
+.srv-pts li{display:grid;grid-template-columns:14px 1fr;gap:8px}
+.srv-pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:9px}
 </style>
 </head>
 <body>
@@ -1034,9 +1040,13 @@ const WRITING = [
           fr:"8e Conférence scientifique internationale « Research Retrieval and Academic Letters », Varsovie."} }
 ];
 const SERVICE = [
-  ["2026","Aspire Leaders Program",{en:"Aspire Institute · competitive international leadership programme",de:"Aspire Institute · kompetitives internationales Leadership-Programm",fr:"Aspire Institute · programme international et sélectif de leadership"}],
-  ["2019 – 2025",{en:"Volunteer, organising committee",de:"Ehrenamt im Organisationskomitee",fr:"Bénévole au comité d'organisation"},{en:"Public Children's Fund “Ak Kogershin”, Almaty · international children's music competitions",de:"Öffentlicher Kinderfonds „Ak Kogershin“, Almaty · internationale Musikwettbewerbe für Kinder",fr:"Fonds public pour l'enfance « Ak Kogershin », Almaty · concours internationaux de musique pour enfants"}],
-  ["COVID-19",{en:"Volunteer tutor of English and German",de:"Ehrenamtliche Nachhilfe in Englisch und Deutsch",fr:"Tutrice bénévole d'anglais et d'allemand"},{en:"Free lessons for struggling school students, Almaty",de:"Kostenloser Unterricht für Schülerinnen und Schüler mit Lernschwierigkeiten, Almaty",fr:"Cours gratuits pour des élèves en difficulté, Almaty"}]
+  ["2019 – now",{en:"Volunteer, organising committee",de:"Ehrenamt im Organisationskomitee",fr:"Bénévole au comité d'organisation"},
+   {en:"Ak Kogershin Children's Foundation, Almaty · international children's music competitions and festivals",de:"Kinderstiftung „Ak Kogershin“, Almaty · internationale Musikwettbewerbe und Festivals für Kinder",fr:"Fondation pour l'enfance « Ak Kogershin », Almaty · concours et festivals internationaux de musique pour enfants"},
+   {en:["Coordinated children, parents and teachers at the competitions, bought the prizes and wrote every child's certificate by hand","Led the children's programme at a summer camp in Burabai: planned activities for mixed ages and coordinated the other volunteers","Still works for the foundation remotely from Europe: correspondence, mailings and guiding parents through applications"],
+    de:["Koordination von Kindern, Eltern und Lehrkräften bei den Wettbewerben, Einkauf der Preise, jede Urkunde von Hand geschrieben","Leitung des Kinderprogramms in einem Sommercamp in Burabai: Aktivitäten für gemischte Altersgruppen geplant, weitere Ehrenamtliche koordiniert","Arbeitet aus Europa weiter remote für die Stiftung: Korrespondenz, Rundschreiben und Begleitung der Eltern bei Bewerbungen"],
+    fr:["Coordination des enfants, des parents et des enseignants lors des concours, achat des prix, chaque diplôme rédigé à la main","Responsable du programme pour enfants d'un camp d'été à Bourabaï : activités pour des âges mélangés, coordination des autres bénévoles","Continue de travailler pour la fondation à distance depuis l'Europe : correspondance, envois et accompagnement des parents dans leurs candidatures"]}],
+  ["COVID-19",{en:"Volunteer tutor of English and German",de:"Ehrenamtliche Nachhilfe in Englisch und Deutsch",fr:"Tutrice bénévole d'anglais et d'allemand"},{en:"Free lessons for school students who were falling behind and could not afford a tutor, Almaty",de:"Kostenloser Unterricht für Schülerinnen und Schüler, die zurückfielen und sich keine Nachhilfe leisten konnten, Almaty",fr:"Cours gratuits pour des élèves en difficulté qui ne pouvaient pas payer de cours particuliers, Almaty"}],
+  ["2026","Aspire Leaders Program",{en:"Aspire Institute · competitive international leadership programme",de:"Aspire Institute · kompetitives internationales Leadership-Programm",fr:"Aspire Institute · programme international et sélectif de leadership"}]
 ];
 
 const REFS = [
@@ -1054,7 +1064,16 @@ const REFS = [
            fr:"Certaines tâches demandaient un savoir-faire particulier, comme le contrôle de la qualité dans des langues parallèles. Elle s'en est acquittée rapidement, sans accroc et avec professionnalisme : en un mot, de façon exemplaire."},
     who:"Dr.-Ing. Besim Kabashi", org:{en:"Chair of Corpus and Computational Linguistics · FAU",de:"Lehrstuhl für Korpus- und Computerlinguistik · FAU",fr:"Chaire de linguistique de corpus et computationnelle · FAU"},
     date:{en:"September 2026",de:"September 2026",fr:"septembre 2026"},
-    kind:{en:"Internship reference, translated from German",de:"Arbeitszeugnis",fr:"Attestation de stage, traduite de l'allemand"} }
+    kind:{en:"Internship reference, translated from German",de:"Arbeitszeugnis",fr:"Attestation de stage, traduite de l'allemand"} },
+  { quote:{en:"Of the roughly 500 volunteers who have worked with our foundation, I would place Adelya in the top 2%.",
+           de:"Von den rund 500 Ehrenamtlichen, die bei unserer Stiftung mitgearbeitet haben, zähle ich Adelya zu den besten 2 %.",
+           fr:"Parmi les quelque 500 bénévoles qui ont travaillé avec notre fondation, je placerais Adelya dans les 2 % les meilleurs."},
+    more:{en:"Volunteers usually come and go; Adelya became part of our team.",
+          de:"Ehrenamtliche kommen und gehen meist; Adelya ist Teil unseres Teams geworden.",
+          fr:"Les bénévoles vont et viennent d'ordinaire ; Adelya est devenue membre de notre équipe."},
+    who:"Tamara Eskenova", org:{en:"President, Ak Kogershin Children's Foundation, Almaty",de:"Präsidentin, Kinderstiftung „Ak Kogershin“, Almaty",fr:"Présidente, Fondation pour l'enfance « Ak Kogershin », Almaty"},
+    date:{en:"December 2026",de:"Dezember 2026",fr:"décembre 2026"},
+    kind:{en:"Reference",de:"Referenz, aus dem Englischen übersetzt",fr:"Lettre de référence (traduction)"} }
 ];
 /* =================================================== */
 
@@ -1206,7 +1225,7 @@ function renderEdu(){
   <div class="row"><div class="yr mono">${esc(L(e.yr))}</div>
   <div>${e.logos ? `<div class="logos">${e.logos.map(logo).join("")}</div>` : ""}<h3>${esc(L(e.title))}</h3><div class="inst">${esc(L(e.inst))}</div>${e.detail ? `<p class="det">${esc(L(e.detail))}</p>` : ""}</div>
   <span class="pill mono ${e.state||""}">${esc(L(e.tag))}</span></div>`).join("");
-  $("#service").innerHTML = SERVICE.map(([y,t,d]) => `<div class="srv"><span class="mono">${esc(y)}</span><b>${esc(L(t))}</b><span>${esc(L(d))}</span></div>`).join("");
+  $("#service").innerHTML = SERVICE.map(([y,t,d,pts]) => `<div class="srv${pts ? " big" : ""}"><span class="mono">${esc(y)}</span><b>${esc(L(t))}</b><span>${esc(L(d))}</span>${pts ? `<ul class="srv-pts">${L(pts).map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>`).join("");
   $("#writing").innerHTML = WRITING.map(w => `
   <li><span class="st mono st-${w.status === "prep" ? "in" : w.status === "review" ? "under" : "pres"}">${esc(L(WSTATUS[w.status]))}${w.year ? " · " + esc(w.year) : ""}</span>
   <div><p class="wt">Aibolova, A. <i>${esc(w.text)}</i></p><p class="wn">${esc(L(w.note))}</p></div></li>`).join("");
