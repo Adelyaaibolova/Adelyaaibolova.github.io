@@ -615,12 +615,12 @@ body{transition:background-color .4s ease,color .4s ease}
         <h2 data-i18n-html="h2Play">Help the frog <em>leap the lexicon.</em></h2>
         <div class="game-wrap">
           <div class="game-tabs" role="tablist" aria-label="Game mode">
-            <button type="button" role="tab" data-mode="maze" aria-selected="true"><i class="gi maze" aria-hidden="true"></i><span data-i18n="modeMaze">Word snake</span></button>
-            <button type="button" role="tab" data-mode="leap" aria-selected="false"><i class="gi leap" aria-hidden="true"></i><span data-i18n="modeLeap">Leap</span></button>
+            <button type="button" role="tab" data-mode="leap" aria-selected="true"><i class="gi leap" aria-hidden="true"></i><span data-i18n="modeLeap">Leap</span></button>
+            <button type="button" role="tab" data-mode="maze" aria-selected="false"><i class="gi maze" aria-hidden="true"></i><span data-i18n="modeMaze">Word snake</span></button>
           </div>
-          <canvas id="game" tabindex="0" hidden aria-label="Frog game. Press Space, the up arrow, click or tap to jump over the stacks of dictionaries."></canvas>
-          <canvas id="maze" tabindex="0" aria-label="Word snake. Steer the frog with the arrow keys, WASD or by swiping. It eats letters, and its tail spells the word."></canvas>
-          <div class="game-bar mono"><span id="gameHelp" data-i18n="gameBarMaze">Arrows / WASD / swipe to steer · the tail spells the word</span><span id="gameHi" hidden>Best 0</span></div>
+          <canvas id="game" tabindex="0" aria-label="Frog game. Press Space, the up arrow, click or tap to jump over the stacks of dictionaries."></canvas>
+          <canvas id="maze" tabindex="0" hidden aria-label="Word snake. Steer the frog with the arrow keys, WASD or by swiping. It eats letters, and its tail spells the word."></canvas>
+          <div class="game-bar mono"><span id="gameHelp" data-i18n="gameBar">Space / ↑ / tap to jump · hold for a higher leap</span><span id="gameHi">Best 0</span></div>
         </div>
       </div>
     </div>
@@ -1748,8 +1748,7 @@ $("#copyMail").addEventListener("click", async () => {
 
 /* game mode tabs */
 (() => {
-  window.__gameMode = "maze";
-  window.__mazeStart && window.__mazeStart();
+  window.__gameMode = "leap";
   const leap = document.getElementById("game"), maze = document.getElementById("maze"), help = document.getElementById("gameHelp"), hi = document.getElementById("gameHi");
   document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
     const m = b.dataset.mode; if (m === window.__gameMode) return;
