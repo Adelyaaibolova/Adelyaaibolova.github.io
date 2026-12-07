@@ -388,7 +388,7 @@ body{transition:background-color .4s ease,color .4s ease}
 .game-tabs .new{background:var(--accent-ink);color:#fff;font-size:10px;padding:4px 7px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
 .gi{width:18px;height:18px;display:inline-block;background-repeat:no-repeat;background-size:contain;image-rendering:pixelated}
 .gi.leap{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23c8374a' d='M1 0h1v1H1zM4 0h1v1H4zM0 1h6v3H0zM0 4h1v1H0zM5 4h1v1H5zM1 5h1v1H1zM4 5h1v1H4z'/%3E%3C/svg%3E")}
-.gi.maze{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23b3263a' d='M0 0h7v1H0zM0 6h7v1H0zM0 0h1v7H0zM6 0h1v7H6zM2 2h3v1H2zM2 2h1v3H2zM4 4h1v2H4z'/%3E%3C/svg%3E")}
+.gi.maze{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%2313213d' d='M0 1h4v2H0zM3 3h2v2H3zM2 5h3v2H2z'/%3E%3Cpath fill='%23b3263a' d='M5 3h2v2H5z'/%3E%3C/svg%3E")}
 #maze{display:block;width:100%;height:400px;cursor:pointer;touch-action:none;outline:none}
 #maze[hidden],#game[hidden]{display:none}
 #maze:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
@@ -615,12 +615,12 @@ body{transition:background-color .4s ease,color .4s ease}
         <h2 data-i18n-html="h2Play">Help the frog <em>leap the lexicon.</em></h2>
         <div class="game-wrap">
           <div class="game-tabs" role="tablist" aria-label="Game mode">
-            <button type="button" role="tab" data-mode="maze" aria-selected="true"><i class="gi maze" aria-hidden="true"></i><span data-i18n="modeMaze">Lexicon maze</span></button>
+            <button type="button" role="tab" data-mode="maze" aria-selected="true"><i class="gi maze" aria-hidden="true"></i><span data-i18n="modeMaze">Word snake</span></button>
             <button type="button" role="tab" data-mode="leap" aria-selected="false"><i class="gi leap" aria-hidden="true"></i><span data-i18n="modeLeap">Leap</span></button>
           </div>
           <canvas id="game" tabindex="0" hidden aria-label="Frog game. Press Space, the up arrow, click or tap to jump over the stacks of dictionaries."></canvas>
-          <canvas id="maze" tabindex="0" aria-label="Lexicon maze. Move the frog with the arrow keys, WASD or by swiping, and collect every letter to spell a word."></canvas>
-          <div class="game-bar mono"><span id="gameHelp" data-i18n="gameBarMaze">Arrows / WASD / swipe to move · collect every letter</span><span id="gameHi" hidden>Best 0</span></div>
+          <canvas id="maze" tabindex="0" aria-label="Word snake. Steer the frog with the arrow keys, WASD or by swiping. It eats letters, and its tail spells the word."></canvas>
+          <div class="game-bar mono"><span id="gameHelp" data-i18n="gameBarMaze">Arrows / WASD / swipe to steer · the tail spells the word</span><span id="gameHi" hidden>Best 0</span></div>
         </div>
       </div>
     </div>
@@ -764,8 +764,14 @@ const UI = {
   kreName:{en:"Károli Gáspár University",de:"Károli-Gáspár-Universität",fr:"Université Károli Gáspár"},
   auName:{en:"Ablai Khan University",de:"Ablai-Khan-Universität",fr:"Université Ablaï Khan"},
   modeLeap:{en:"Leap",de:"Sprung",fr:"Saut"},
-  modeMaze:{en:"Lexicon maze",de:"Lexikon-Labyrinth",fr:"Labyrinthe lexical"},
-  gameBarMaze:{en:"Arrows / WASD / swipe to move · collect every letter",de:"Pfeiltasten / WASD / Wischen · sammle jeden Buchstaben",fr:"Flèches / ZQSD / glisser · ramasse chaque lettre"},
+  modeMaze:{en:"Word snake",de:"Wortschlange",fr:"Serpent de mots"},
+  gameBarMaze:{en:"Arrows / WASD / swipe to steer · the tail spells the word",de:"Pfeiltasten / WASD / Wischen · der Schwanz buchstabiert das Wort",fr:"Flèches / ZQSD / glisser · la queue épelle le mot"},
+  sIdle:{en:"Feed the frog letters. Its tail spells the word.",de:"Füttere den Frosch mit Buchstaben. Sein Schwanz bildet das Wort.",fr:"Nourris la grenouille de lettres. Sa queue forme le mot."},
+  sIdle2:{en:"ARROW KEY · WASD · SWIPE TO START",de:"PFEILTASTE · WASD · WISCHEN ZUM START",fr:"FLÈCHE · ZQSD · GLISSER POUR COMMENCER"},
+  sOver:{en:"Croak! {n} letters eaten",de:"Quak! {n} Buchstaben gefressen",fr:"Croâ ! {n} lettres mangées"},
+  sOver2:{en:"SPACE OR TAP TO PLAY AGAIN",de:"LEERTASTE ODER TIPPEN FÜR NOCH EINE RUNDE",fr:"ESPACE OU TOUCHER POUR REJOUER"},
+  sLetters:{en:"letters",de:"Buchstaben",fr:"lettres"},
+  lIT:{en:"Italian",de:"Italienisch",fr:"Italien"},
   mIdle:{en:"Collect the letters to spell a word",de:"Sammle die Buchstaben und bilde ein Wort",fr:"Ramasse les lettres pour former un mot"},
   mIdle2:{en:"ARROWS · WASD · SWIPE",de:"PFEILTASTEN · WASD · WISCHEN",fr:"FLÈCHES · ZQSD · GLISSER"},
   mNext:{en:"SPACE OR TAP · NEXT WORD",de:"LEERTASTE ODER TIPPEN · NÄCHSTES WORT",fr:"ESPACE OU TOUCHER · MOT SUIVANT"},
@@ -1520,271 +1526,223 @@ $("#copyMail").addEventListener("click", async () => {
 })();
 
 
-/* ---------- Lexicon maze: second mode of the frog game ---------- */
+/* ---------- Word snake: the frog eats letters, and its tail spells the word ---------- */
 (() => {
   const cv = document.getElementById("maze"), ctx = cv.getContext("2d");
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const H = 400, HUD = 78;
+  const H = 400, HUD = 56;
   let W = 0, dpr = 1, C = {};
   const theme = () => { C = { ink:css("--ink"), muted:css("--muted"), line:css("--line"), surf:css("--surface"), bg:css("--bg"), acc:css("--accent"), accInk:css("--accent-ink") }; };
 
+  /* well-known words in Adelya's languages */
   const WORDS = [
-    { w:"сөз", l:"KK", g:{en:"word", de:"Wort", fr:"mot"} },
+    { w:"love", l:"EN", g:{en:"love", de:"Liebe", fr:"amour"} },
     { w:"Liebe", l:"DE", g:{en:"love", de:"Liebe", fr:"amour"} },
-    { w:"слово", l:"RU", g:{en:"word", de:"Wort", fr:"mot"} },
     { w:"amour", l:"FR", g:{en:"love", de:"Liebe", fr:"amour"} },
-    { w:"махаббат", l:"KK", g:{en:"love", de:"Liebe", fr:"amour"} },
-    { w:"szó", l:"HU", g:{en:"word", de:"Wort", fr:"mot"} },
+    { w:"сәлем", l:"KK", g:{en:"hello", de:"hallo", fr:"salut"} },
+    { w:"merci", l:"FR", g:{en:"thank you", de:"danke", fr:"merci"} },
     { w:"любовь", l:"RU", g:{en:"love", de:"Liebe", fr:"amour"} },
-    { w:"lemma", l:"EN", g:{en:"the base form under which a word is listed in a dictionary", de:"die Grundform, unter der ein Wort im Wörterbuch steht", fr:"la forme de base sous laquelle un mot figure au dictionnaire"} },
+    { w:"danke", l:"DE", g:{en:"thank you", de:"danke", fr:"merci"} },
+    { w:"рахмет", l:"KK", g:{en:"thank you", de:"danke", fr:"merci"} },
+    { w:"hello", l:"EN", g:{en:"hello", de:"hallo", fr:"bonjour"} },
+    { w:"szia", l:"HU", g:{en:"hi", de:"hallo", fr:"salut"} },
+    { w:"спасибо", l:"RU", g:{en:"thank you", de:"danke", fr:"merci"} },
+    { w:"ciao", l:"IT", g:{en:"hi / bye", de:"hallo / tschüss", fr:"salut"} },
+    { w:"махаббат", l:"KK", g:{en:"love", de:"Liebe", fr:"amour"} },
+    { w:"bonjour", l:"FR", g:{en:"hello", de:"guten Tag", fr:"bonjour"} },
+    { w:"слово", l:"RU", g:{en:"word", de:"Wort", fr:"mot"} },
     { w:"Wort", l:"DE", g:{en:"word", de:"Wort", fr:"mot"} },
-    { w:"страсть", l:"RU", g:{en:"passion", de:"Leidenschaft", fr:"passion"} },
-    { w:"corpus", l:"EN", g:{en:"a large, structured collection of real texts", de:"eine große, strukturierte Sammlung echter Texte", fr:"un vaste ensemble structuré de textes réels"} },
-    { w:"passion", l:"FR", g:{en:"passion", de:"Leidenschaft", fr:"passion"} },
-    { w:"құштарлық", l:"KK", g:{en:"passion", de:"Leidenschaft", fr:"passion"} },
-    { w:"mot", l:"FR", g:{en:"word", de:"Wort", fr:"mot"} },
-    { w:"token", l:"EN", g:{en:"one running unit of text, as counted in a corpus", de:"eine laufende Texteinheit, wie sie im Korpus gezählt wird", fr:"une unité de texte courante, telle qu'on la compte dans un corpus"} }
+    { w:"сөз", l:"KK", g:{en:"word", de:"Wort", fr:"mot"} }
   ];
-  const LANGNAME = { KK:"lKK", RU:"lRU", EN:"lEN", DE:"lDE", FR:"lFR", HU:"lHU" };
+  const LANGNAME = { KK:"lKK", RU:"lRU", EN:"lEN", DE:"lDE", FR:"lFR", HU:"lHU", IT:"lIT" };
 
-  /* frog sprite (same frog as everywhere on the site) */
-  const ROWS = ["..GG....GG..",".GWWG..GWWG.",".GWKG..GWKG.","GGGGGGGGGGGG","GGGGGGGGGGGG","GGDDDDDDDDGG","GGGGGGGGGGGG",".GGLLLLLLGG.","GG.GG..GG.GG","G...G..G...G"];
-  const HAPPY = ["..GG....GG..",".GKKG..GKKG.",".GWWG..GWWG."];
+  const ROWS = ["..GG....GG..", ".GWWG..GWWG.", ".GWKG..GWKG.", "GGGGGGGGGGGG", "GGGGGGGGGGGG", "GGDDDDDDDDGG", "GGGGGGGGGGGG", ".GGLLLLLLGG.", "GG.GG..GG.GG", "G...G..G...G"];
+  const DEAD = ["..GG....GG..", ".GKWG..GKWG.", ".GWKG..GWKG."];
   const COL = { G:"#c8374a", D:"#8f1d2c", L:"#f3d3d6", W:"#ffffff", K:"#13213d" };
 
-  let cols, rows, CELL, ox, oy, walls, letters, word, wi = -1, frog, state, t0, elapsed, solved = 0, parts = [], flies = [], cardT = 0, queue = null, best = null;
-  try { solved = +localStorage.getItem("mazeWords") || 0; best = +localStorage.getItem("mazeBest") || null; } catch(e) {}
+  let CELL, cols, rows, ox, oy;
+  let body, dir, queue, food, wi, li, state, score, best = 0, acc = 0, step, parts = [], toast = null, done = [];
+  try { best = +localStorage.getItem("snakeBest") || 0; } catch(e) {}
 
   function layout() {
-    CELL = W < 520 ? 38 : 44;
-    cols = Math.max(7, Math.min(19, Math.floor((W - 24) / CELL)));
-    rows = Math.max(5, Math.min(8, Math.floor((H - HUD - 14) / CELL)));
-    CELL = Math.min(CELL, Math.floor((W - 24) / cols));
+    CELL = W < 520 ? 28 : 34;
+    cols = Math.max(10, Math.floor((W - 24) / CELL));
+    rows = Math.max(8, Math.floor((H - HUD - 14) / CELL));
     ox = Math.floor((W - cols * CELL) / 2); oy = HUD + Math.floor((H - HUD - rows * CELL) / 2);
   }
-  const idx = (x, y) => y * cols + x;
-
-  function build() {
+  function reset() {
     layout();
-    walls = Array.from({length: cols * rows}, () => ({ n:1, e:1, s:1, w:1 }));
-    const seen = new Uint8Array(cols * rows), stack = [[0, 0]]; seen[0] = 1;
-    while (stack.length) {
-      const [x, y] = stack[stack.length - 1];
-      const nb = [[0,-1,"n","s"],[1,0,"e","w"],[0,1,"s","n"],[-1,0,"w","e"]]
-        .map(([dx,dy,a,b]) => [x+dx, y+dy, a, b]).filter(([nx,ny]) => nx >= 0 && ny >= 0 && nx < cols && ny < rows && !seen[idx(nx,ny)]);
-      if (!nb.length) { stack.pop(); continue; }
-      const [nx, ny, a, b] = nb[Math.floor(Math.random() * nb.length)];
-      walls[idx(x,y)][a] = 0; walls[idx(nx,ny)][b] = 0; seen[idx(nx,ny)] = 1; stack.push([nx, ny]);
-    }
-    /* open a few extra passages so there is more than one way round */
-    for (let k = 0; k < cols * rows * .12; k++) {
-      const x = Math.floor(Math.random() * (cols - 1)), y = Math.floor(Math.random() * rows);
-      walls[idx(x,y)].e = 0; walls[idx(x+1,y)].w = 0;
-    }
-    /* place the letters far from the start and from each other */
-    const chars = [...word.w], cells = [];
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (x + y > 2) cells.push([x, y]);
-    cells.sort(() => Math.random() - .5);
-    const picked = [];
-    for (const minD of [3, 2, 1]) {
-      for (const c of cells) {
-        if (picked.length === chars.length) break;
-        if (picked.every(p => Math.abs(p[0]-c[0]) + Math.abs(p[1]-c[1]) >= minD) && !picked.includes(c)) picked.push(c);
-      }
-      if (picked.length === chars.length) break;
-    }
-    letters = chars.map((ch, i) => ({ ch, i, x: picked[i][0], y: picked[i][1], got: false, ph: Math.random() * 6 }));
-    frog = { x: 0, y: 0, rx: 0, ry: 0, face: 1, sq: 0 };
-    state = "ready"; elapsed = 0; t0 = 0; cardT = 0; queue = null; flies = [];
+    const y = Math.floor(rows / 2);
+    body = [{ x: 4, y, ch: null }];           /* the head is the frog; tail segments carry letters */
+    dir = [1, 0]; queue = []; wi = 0; li = 0; score = 0; step = 150; acc = 0; done = []; toast = null;
+    state = "ready"; place();
   }
-  function nextWord() { wi = (wi + 1) % WORDS.length; word = WORDS[wi]; build(); }
-
-  const cellCenter = (x, y) => [ox + x * CELL + CELL / 2, oy + y * CELL + CELL / 2];
-  function slotPos(i) {
-    const n = [...word.w].length, s = Math.min(34, Math.floor((W - 40) / n) - 6), gap = 6, total = n * s + (n - 1) * gap;
-    return [W / 2 - total / 2 + i * (s + gap), 34, s];
+  const word = () => WORDS[wi % WORDS.length];
+  function place() {
+    const free = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++)
+      if (!body.some(b => b.x === x && b.y === y) && Math.abs(x - body[0].x) + Math.abs(y - body[0].y) > 3) free.push([x, y]);
+    const [x, y] = free[Math.floor(Math.random() * free.length)];
+    food = { x, y, ch: [...word().w][li], wi, born: performance.now() };
   }
 
-  function move(dx, dy) {
-    if (state === "done") return;
-    if (state === "ready") { state = "play"; t0 = performance.now(); }
-    if (Math.abs(frog.rx - frog.x) + Math.abs(frog.ry - frog.y) > .35) { queue = [dx, dy]; return; }
-    const c = walls[idx(frog.x, frog.y)];
-    const dir = dx === 1 ? "e" : dx === -1 ? "w" : dy === 1 ? "s" : "n";
-    if (c[dir]) { frog.sq = -.6; return; }
-    frog.x += dx; frog.y += dy; if (dx) frog.face = dx; frog.sq = 1;
-    const L = letters.find(l => !l.got && l.x === frog.x && l.y === frog.y);
-    if (L) {
-      L.got = true;
-      const [px, py] = cellCenter(L.x, L.y), [sx, sy, s] = slotPos(L.i);
-      flies.push({ ch: L.ch, x0: px, y0: py, x1: sx + s / 2, y1: sy + s / 2, t: 0, i: L.i });
-      burst(px, py, 14, [C.acc, "#ffd166", "#ffffff"]);
-      if (letters.every(l => l.got)) {
-        state = "done"; elapsed = (performance.now() - t0) / 1000; solved++;
-        if (!best || elapsed < best) best = elapsed;
-        try { localStorage.setItem("mazeWords", solved); localStorage.setItem("mazeBest", best); } catch(e) {}
-        setTimeout(() => burst(W / 2, H / 2, 70, [C.acc, "#ffd166", "#06d6a0", "#4d8bff", "#f3d3d6"], 11), 350);
+  function tick() {
+    if (queue.length) { const d = queue.shift(); if (d[0] !== -dir[0] || d[1] !== -dir[1]) dir = d; }
+    const h = body[0], nx = h.x + dir[0], ny = h.y + dir[1];
+    const eats = food && nx === food.x && ny === food.y;
+    const hitsSelf = body.slice(0, eats ? body.length : body.length - 1).some(b => b.x === nx && b.y === ny);
+    if (nx < 0 || ny < 0 || nx >= cols || ny >= rows || hitsSelf) {
+      state = "over";
+      if (score > best) { best = score; try { localStorage.setItem("snakeBest", best); } catch(e) {} }
+      burst(ox + h.x * CELL + CELL / 2, oy + h.y * CELL + CELL / 2, 26, [C.acc, C.ink, "#f3d3d6"]);
+      return;
+    }
+    /* move: every segment takes the place of the one in front; letters travel with their segment */
+    const prev = body.map(b => ({ x: b.x, y: b.y }));
+    body[0].x = nx; body[0].y = ny;
+    for (let i = 1; i < body.length; i++) { body[i].x = prev[i - 1].x; body[i].y = prev[i - 1].y; }
+    if (eats) {
+      const last = prev[prev.length - 1];
+      body.push({ x: last.x, y: last.y, ch: food.ch, wi: food.wi, born: performance.now() });
+      score++;
+      burst(ox + nx * CELL + CELL / 2, oy + ny * CELL + CELL / 2, 12, [C.acc, "#ffd166", C.ink]);
+      li++;
+      if (li >= [...word().w].length) {
+        done.push(wi % WORDS.length);
+        toast = { wd: word(), t: performance.now() };
+        burst(W / 2, HUD / 2 + 4, 40, [C.acc, "#ffd166", "#06d6a0", "#4d8bff", C.ink], 7);
+        wi++; li = 0; step = Math.max(80, step - 8);
       }
+      place();
     }
   }
-  function burst(x, y, n, cs, sp = 5) { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * sp * 2, vy: -Math.random() * sp - 1, life: 1, c: cs[i % cs.length], s: 3 + Math.random() * 3 }); }
+  function burst(x, y, n, cs, sp = 4) { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * sp * 2, vy: -Math.random() * sp - 1, life: 1, c: cs[i % cs.length], s: 2 + Math.random() * 3 }); }
 
   /* input */
   const visible = () => window.__gameMode === "maze";
   const inView = () => { const r = cv.getBoundingClientRect(); return r.top < innerHeight * .85 && r.bottom > innerHeight * .15; };
   const KEYS = { ArrowUp:[0,-1], KeyW:[0,-1], ArrowDown:[0,1], KeyS:[0,1], ArrowLeft:[-1,0], KeyA:[-1,0], ArrowRight:[1,0], KeyD:[1,0] };
+  function steer(d) {
+    if (state === "over") { reset(); }
+    if (state === "ready") { state = "play"; acc = 0; }
+    const last = queue.length ? queue[queue.length - 1] : dir;
+    if ((d[0] === last[0] && d[1] === last[1]) || (d[0] === -last[0] && d[1] === -last[1])) return;
+    if (queue.length < 2) queue.push(d);
+  }
   addEventListener("keydown", e => {
     if (!visible() || !(document.activeElement === cv || (inView() && !/INPUT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName)))) return;
-    if (KEYS[e.code]) { e.preventDefault(); move(...KEYS[e.code]); }
-    else if ((e.code === "Space" || e.code === "Enter") && state === "done") { e.preventDefault(); nextWord(); }
-    else if (e.code === "Space") e.preventDefault();
+    if (KEYS[e.code]) { e.preventDefault(); steer(KEYS[e.code]); }
+    else if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); if (state === "over") reset(); else if (state === "ready") { state = "play"; acc = 0; } }
   });
   let p0 = null;
   cv.addEventListener("pointerdown", e => { e.preventDefault(); cv.focus({preventScroll:true}); p0 = [e.clientX, e.clientY]; });
   cv.addEventListener("pointerup", e => {
     if (!p0) return;
     const dx = e.clientX - p0[0], dy = e.clientY - p0[1]; p0 = null;
-    if (state === "done") return nextWord();
-    if (Math.hypot(dx, dy) > 24) return Math.abs(dx) > Math.abs(dy) ? move(Math.sign(dx), 0) : move(0, Math.sign(dy));
-    const r = cv.getBoundingClientRect(), [fx, fy] = cellCenter(frog.rx, frog.ry);
-    const tx = e.clientX - r.left - fx, ty = e.clientY - r.top - fy;
-    if (Math.max(Math.abs(tx), Math.abs(ty)) < CELL / 3) return;
-    Math.abs(tx) > Math.abs(ty) ? move(Math.sign(tx), 0) : move(0, Math.sign(ty));
+    if (Math.hypot(dx, dy) > 20) return steer(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
+    if (state === "over") { reset(); return; }
+    /* a tap turns towards the tap, relative to the frog */
+    const r = cv.getBoundingClientRect(), hx = ox + body[0].x * CELL + CELL / 2, hy = oy + body[0].y * CELL + CELL / 2;
+    const tx = e.clientX - r.left - hx, ty = e.clientY - r.top - hy;
+    steer(dir[0] !== 0 ? [0, Math.sign(ty) || 1] : [Math.sign(tx) || 1, 0]);
   });
   cv.addEventListener("touchmove", e => { if (p0) e.preventDefault(); }, {passive:false});
 
-  /* drawing helpers */
-  function frogAt(cx, cy, p, face, sq, happy) {
-    const rowsDraw = ROWS.slice(); if (happy) HAPPY.forEach((r, i) => rowsDraw[i] = r);
-    const w = 12 * p, h = 10 * p, sx = 1 + sq * .18, sy = 1 - sq * .18;
-    ctx.save(); ctx.translate(cx, cy + h / 2); ctx.scale(face * sx, sy); ctx.translate(-w / 2, -h);
-    rowsDraw.forEach((r, j) => [...r].forEach((c, i) => { if (c !== ".") { ctx.fillStyle = COL[c]; ctx.fillRect(i * p, j * p, p, p); } }));
+  /* drawing */
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+  function tile(cx, cy, s, ch, fill, txt, glow) {
+    ctx.save(); if (glow) { ctx.shadowColor = C.acc; ctx.shadowBlur = 14; }
+    ctx.fillStyle = fill; rr(cx - s / 2, cy - s / 2, s, s, 6); ctx.fill(); ctx.restore();
+    ctx.fillStyle = txt; ctx.font = `600 ${Math.round(s * .58)}px "IBM Plex Mono", monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ch, cx, cy + 1);
+  }
+  function frogAt(cx, cy, p, face, dead) {
+    const R = ROWS.slice(); if (dead) DEAD.forEach((r, i) => R[i] = r);
+    const w = 12 * p, h = 10 * p;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(face, 1); ctx.translate(-w / 2, -h / 2);
+    R.forEach((r, j) => [...r].forEach((c, i) => { if (c !== ".") { ctx.fillStyle = COL[c]; ctx.fillRect(i * p, j * p, p, p); } }));
     ctx.restore();
-  }
-  function tile(x, y, s, ch, filled, glow) {
-    ctx.save();
-    if (glow) { ctx.shadowColor = C.acc; ctx.shadowBlur = 14; }
-    ctx.fillStyle = filled ? C.acc : "transparent";
-    ctx.strokeStyle = filled ? C.acc : C.line; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, s, s, 6) : ctx.rect(x, y, s, s); filled ? ctx.fill() : ctx.stroke();
-    ctx.restore();
-    if (ch) { ctx.fillStyle = filled ? "#fff" : C.ink; ctx.font = `700 ${Math.round(s * .55)}px "IBM Plex Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ch, x + s / 2, y + s / 2 + 1); }
-  }
-  const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, "0"); return m ? `${m}:${r}` : `${r.replace(/^0(?=\d\.)/, "")} s`; };
-
-  let prev = performance.now(), TT = 0;
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (!visible()) { prev = now; return; }
-    const dt = Math.min(2, (now - prev) / 16.67); prev = now; TT += dt;
-    if (cv.clientWidth !== W) { resize(); }
-    ctx.clearRect(0, 0, W, H);
-
-    /* frog motion */
-    frog.rx += (frog.x - frog.rx) * Math.min(1, .32 * dt); frog.ry += (frog.y - frog.ry) * Math.min(1, .32 * dt);
-    frog.sq *= Math.pow(.8, dt);
-    if (queue && Math.abs(frog.rx - frog.x) + Math.abs(frog.ry - frog.y) < .35) { const q = queue; queue = null; move(...q); }
-
-    /* HUD */
-    ctx.textBaseline = "middle";
-    ctx.font = `500 11px "IBM Plex Mono", monospace`; ctx.fillStyle = C.muted; ctx.textAlign = "left";
-    ctx.fillText(`${word.l} · ${T_(LANGNAME[word.l]).toUpperCase()}`, 16, 16);
-    ctx.textAlign = "right";
-    const time = state === "play" ? (now - t0) / 1000 : state === "done" ? elapsed : 0;
-    ctx.fillText(`${fmt(time)}  ·  ${solved} ${T_("mWords").toUpperCase()}`, W - 16, 16);
-    [...word.w].forEach((ch, i) => {
-      const [x, y, s] = slotPos(i); const L = letters[i];
-      const landed = L.got && !flies.some(f => f.i === i);
-      tile(x, y, s, landed ? ch : "", landed, false);
-      if (!landed) { ctx.fillStyle = C.line; ctx.fillRect(x + 4, y + s - 4, s - 8, 2); }
-    });
-
-    /* maze floor and walls */
-    ctx.fillStyle = C.bg; ctx.fillRect(ox, oy, cols * CELL, rows * CELL);
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.lineCap = "square"; ctx.beginPath();
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const c = walls[idx(x,y)], X = ox + x * CELL, Y = oy + y * CELL;
-      if (c.n) { ctx.moveTo(X, Y); ctx.lineTo(X + CELL, Y); }
-      if (c.w) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + CELL); }
-      if (y === rows - 1 && c.s) { ctx.moveTo(X, Y + CELL); ctx.lineTo(X + CELL, Y + CELL); }
-      if (x === cols - 1 && c.e) { ctx.moveTo(X + CELL, Y); ctx.lineTo(X + CELL, Y + CELL); }
-    }
-    ctx.stroke();
-
-    /* letters waiting in the maze */
-    letters.forEach(L => {
-      if (L.got) return;
-      const [cx, cy] = cellCenter(L.x, L.y), s = CELL * .6, bob = Math.sin(TT / 12 + L.ph) * 2;
-      tile(cx - s / 2, cy - s / 2 + bob, s, L.ch, true, true);
-    });
-
-    /* frog */
-    const [fx, fy] = cellCenter(frog.rx, frog.ry), p = Math.max(2, Math.floor((CELL - 6) / 12));
-    frogAt(fx, fy, p, frog.face, frog.sq, state === "done");
-
-    /* letters flying to their slot */
-    flies.forEach(f => {
-      f.t += .045 * dt; const k = Math.min(1, f.t), e = 1 - Math.pow(1 - k, 3);
-      const x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e - Math.sin(k * Math.PI) * 50, s = 26 + 6 * Math.sin(k * Math.PI);
-      tile(x - s / 2, y - s / 2, s, f.ch, true, true);
-    });
-    flies = flies.filter(f => f.t < 1);
-
-    /* particles */
-    parts.forEach(q => { q.vy += .25 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.life -= .02 * dt; ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; ctx.fillRect(q.x, q.y, q.s, q.s); });
-    parts = parts.filter(q => q.life > 0); ctx.globalAlpha = 1;
-
-    /* start hint */
-    if (state === "ready") {
-      ctx.fillStyle = C.surf; ctx.globalAlpha = .9; const bw = Math.min(W - 40, 420);
-      ctx.fillRect(W / 2 - bw / 2, oy + rows * CELL / 2 - 34, bw, 68); ctx.globalAlpha = 1;
-      ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.strokeRect(W / 2 - bw / 2, oy + rows * CELL / 2 - 34, bw, 68);
-      ctx.textAlign = "center"; ctx.fillStyle = C.ink; ctx.font = `600 ${W < 520 ? 16 : 19}px "Newsreader", "PT Serif", serif`;
-      ctx.fillText(T_("mIdle"), W / 2, oy + rows * CELL / 2 - 9);
-      ctx.fillStyle = C.muted; ctx.font = `500 11px "IBM Plex Mono", monospace`;
-      ctx.fillText(T_("mIdle2"), W / 2, oy + rows * CELL / 2 + 15);
-    }
-
-    /* the dictionary card */
-    if (state === "done" && !flies.length) {
-      cardT = Math.min(1, cardT + .06 * dt);
-      const e = 1 - Math.pow(1 - cardT, 3), bw = Math.min(W - 32, 480), bh = 190, x = W / 2 - bw / 2, y = oy + rows * CELL / 2 - bh / 2 + (1 - e) * 30;
-      ctx.globalAlpha = e;
-      ctx.fillStyle = C.acc; ctx.fillRect(x + 7, y + 7, bw, bh);
-      ctx.fillStyle = C.surf; ctx.fillRect(x, y, bw, bh);
-      ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.strokeRect(x, y, bw, bh);
-      ctx.textAlign = "left"; ctx.fillStyle = C.accInk; ctx.font = `500 11px "IBM Plex Mono", monospace`;
-      ctx.fillText(`${word.l} · ${T_(LANGNAME[word.l]).toUpperCase()}`, x + 22, y + 26);
-      ctx.textAlign = "right"; ctx.fillStyle = C.muted;
-      ctx.fillText(T_("mSolved").replace("{t}", fmt(elapsed)).toUpperCase(), x + bw - 22, y + 26);
-      ctx.textAlign = "left"; ctx.fillStyle = C.ink; ctx.font = `700 ${W < 520 ? 38 : 48}px "Newsreader", "PT Serif", serif`;
-      ctx.fillText(word.w, x + 22, y + 74);
-      const hw = ctx.measureText(word.w).width;
-      ctx.fillStyle = C.muted; ctx.font = `italic 400 17px "IBM Plex Sans", sans-serif`; ctx.fillText(T_("mPos"), x + 30 + hw, y + 80);
-      ctx.fillStyle = C.ink; ctx.font = `400 17px "IBM Plex Sans", sans-serif`;
-      wrap(L(word.g), x + 22, y + 118, bw - 44, 22);
-      ctx.fillStyle = C.muted; ctx.font = `500 11px "IBM Plex Mono", monospace`; ctx.textAlign = "right";
-      ctx.fillText(T_("mNext"), x + bw - 22, y + bh - 20);
-      ctx.globalAlpha = 1;
-    }
-  }
-  function wrap(text, x, y, max, lh) {
-    const words = text.split(" "); let line = "", n = 0;
-    for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > max && line) { ctx.fillText(line, x, y + n * lh); line = w; n++; if (n > 1) break; } else line = t; }
-    if (n <= 1) ctx.fillText(line, x, y + n * lh);
   }
   const T_ = k => (typeof T === "function" ? T(k) : k);
 
+  let prevT = performance.now(), TT = 0, face = 1;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible()) { prevT = now; return; }
+    const dtms = Math.min(100, now - prevT); prevT = now; TT += dtms / 16.67;
+    if (cv.clientWidth !== W) resize();
+    if (state === "play") { acc += dtms; while (acc >= step && state === "play") { acc -= step; tick(); } }
+    if (dir[0]) face = dir[0];
+    ctx.clearRect(0, 0, W, H);
+
+    /* HUD: the word being built, then its translation once it is complete */
+    const wd = word(), chars = [...wd.w];
+    ctx.textBaseline = "middle"; ctx.font = `500 11px "IBM Plex Mono", monospace`;
+    ctx.fillStyle = C.muted; ctx.textAlign = "left";
+    ctx.fillText(`${wd.l} · ${T_(LANGNAME[wd.l]).toUpperCase()}`, 16, 18);
+    ctx.textAlign = "right";
+    ctx.fillText(`${score} ${T_("sLetters").toUpperCase()}  ·  ${T_("best").toUpperCase()} ${best}`, W - 16, 18);
+    const s = 24, gap = 5, total = chars.length * s + (chars.length - 1) * gap;
+    chars.forEach((ch, i) => {
+      const x = W / 2 - total / 2 + i * (s + gap) + s / 2;
+      if (i < li) tile(x, 38, s, ch, C.acc, "#fff");
+      else { ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; rr(x - s / 2, 38 - s / 2, s, s, 6); ctx.stroke(); if (i === li && state !== "over") { ctx.fillStyle = C.muted; ctx.font = `500 ${Math.round(s * .5)}px "IBM Plex Mono", monospace`; ctx.textAlign = "center"; ctx.fillText(ch, x, 39); } }
+    });
+
+    /* board */
+    ctx.fillStyle = C.bg; ctx.fillRect(ox, oy, cols * CELL, rows * CELL);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(ox - 1, oy - 1, cols * CELL + 2, rows * CELL + 2);
+    ctx.fillStyle = C.line;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) ctx.fillRect(ox + x * CELL + CELL / 2 - 1, oy + y * CELL + CELL / 2 - 1, 2, 2);
+
+    /* the letter waiting to be eaten */
+    if (food) {
+      const pulse = 1 + Math.sin(TT / 6) * .06, appear = Math.min(1, (now - food.born) / 220);
+      tile(ox + food.x * CELL + CELL / 2, oy + food.y * CELL + CELL / 2, (CELL - 6) * pulse * appear, food.ch, C.acc, "#fff", true);
+    }
+
+    /* tail: letters of the current word in crimson, finished words in navy */
+    for (let i = body.length - 1; i >= 1; i--) {
+      const b = body[i], grow = Math.min(1, (now - b.born) / 180);
+      const cur = b.wi === wi;
+      tile(ox + b.x * CELL + CELL / 2, oy + b.y * CELL + CELL / 2, (CELL - 5) * grow, b.ch, cur ? C.acc : C.ink, cur ? "#fff" : C.bg);
+    }
+    const h = body[0], p = Math.max(2, Math.floor((CELL + 4) / 12));
+    frogAt(ox + h.x * CELL + CELL / 2, oy + h.y * CELL + CELL / 2, p, face, state === "over");
+
+    /* particles */
+    parts.forEach(q => { q.vy += .2; q.x += q.vx; q.y += q.vy; q.life -= .025; ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c; ctx.fillRect(q.x, q.y, q.s, q.s); });
+    parts = parts.filter(q => q.life > 0); ctx.globalAlpha = 1;
+
+    /* a finished word shows its meaning for a moment */
+    if (toast && now - toast.t < 2200) {
+      const k = Math.min(1, (now - toast.t) / 200) * Math.min(1, (2200 - (now - toast.t)) / 300);
+      const txt = `${toast.wd.w}  ·  ${L(toast.wd.g)}`;
+      ctx.font = `italic 500 22px "Newsreader", "PT Serif", serif`; const tw = ctx.measureText(txt).width + 40;
+      ctx.globalAlpha = k; ctx.fillStyle = C.acc; ctx.fillRect(W / 2 - tw / 2 + 5, oy + 18 + 5, tw, 40);
+      ctx.fillStyle = C.surf; ctx.fillRect(W / 2 - tw / 2, oy + 18, tw, 40); ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(W / 2 - tw / 2, oy + 18, tw, 40);
+      ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.fillText(txt, W / 2, oy + 39); ctx.globalAlpha = 1;
+    }
+
+    /* start and game-over messages */
+    if (state !== "play") {
+      const bw = Math.min(W - 40, 440), by = oy + rows * CELL / 2 - 36;
+      ctx.globalAlpha = .94; ctx.fillStyle = C.surf; ctx.fillRect(W / 2 - bw / 2, by, bw, 72); ctx.globalAlpha = 1;
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(W / 2 - bw / 2, by, bw, 72);
+      ctx.textAlign = "center"; ctx.fillStyle = C.ink; ctx.font = `500 ${W < 520 ? 17 : 21}px "Newsreader", "PT Serif", serif`;
+      ctx.fillText(state === "ready" ? T_("sIdle") : T_("sOver").replace("{n}", score), W / 2, by + 28);
+      ctx.fillStyle = C.muted; ctx.font = `500 11px "IBM Plex Mono", monospace`;
+      ctx.fillText(state === "ready" ? T_("sIdle2") : T_("sOver2"), W / 2, by + 52);
+    }
+  }
   function resize() {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth || 600;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); theme();
-    const got = letters ? letters.map(l => l.got) : null, st = state, el = elapsed, start = t0, fr = frog && { ...frog };
-    build();
-    /* a resize keeps progress: same word, collected letters stay collected */
-    if (got && st !== "ready") { state = st; elapsed = el; t0 = start; letters.forEach((l, i) => l.got = got[i]); }
+    if (!body || state !== "play") reset();
+    else { layout(); body.forEach(b => { b.x = Math.min(b.x, cols - 1); b.y = Math.min(b.y, rows - 1); }); if (food) { food.x = Math.min(food.x, cols - 1); food.y = Math.min(food.y, rows - 1); } }
   }
   window.__mazeTheme = theme;
-  window.__mazeStart = () => { if (!word) nextWord(); resize(); };
+  window.__mazeStart = () => { resize(); };
   requestAnimationFrame(frame);
 })();
 
