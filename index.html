@@ -466,7 +466,7 @@ body{transition:background-color .4s ease,color .4s ease}
         <div class="now-head mono"><span class="live"><i></i><span data-i18n="nowLabel">Now</span></span><span id="bclock">Budapest</span></div>
         <dl>
           <div><dt class="mono" data-i18n="nowStudyT">Studying</dt><dd data-i18n="nowStudy">EMLex, semester 3 · Károli Gáspár University, Budapest</dd></div>
-          <div><dt class="mono" data-i18n="nowBuildT">Building</dt><dd data-i18n="nowBuild">A German–Kazakh LLM evaluation benchmark for my master's thesis</dd></div>
+          <div><dt class="mono" data-i18n="nowBuildT">Building</dt><dd data-i18n="nowBuild">A German–Kazakh LLM evaluation benchmark</dd></div>
           <div><dt class="mono" data-i18n="nowLearnT">Learning</dt><dd data-i18n="nowLearn">Machine Learning Specialization, Andrew Ng</dd></div>
           <div><dt class="mono" data-i18n="nowSpeakT">Speaking</dt><dd>KK · RU · EN · DE · FR</dd></div>
         </dl>
@@ -675,7 +675,7 @@ const UI = {
   nowStudyT:{en:"Studying",de:"Studium",fr:"Études"},
   nowStudy:{en:"EMLex, semester 3 · Károli Gáspár University, Budapest",de:"EMLex, 3. Semester · Károli-Gáspár-Universität, Budapest",fr:"EMLex, 3e semestre · Université Károli Gáspár, Budapest"},
   nowBuildT:{en:"Building",de:"Projekt",fr:"Projet"},
-  nowBuild:{en:"A German–Kazakh LLM evaluation benchmark for my master's thesis",de:"Ein deutsch-kasachischer Benchmark zur LLM-Evaluation für meine Masterarbeit",fr:"Un benchmark allemand–kazakh d'évaluation de LLM pour mon mémoire de master"},
+  nowBuild:{en:"A German–Kazakh LLM evaluation benchmark",de:"Ein deutsch-kasachischer Benchmark zur LLM-Evaluation",fr:"Un benchmark allemand–kazakh d'évaluation de LLM"},
   nowLearnT:{en:"Learning",de:"Lerne gerade",fr:"Apprentissage"},
   nowLearn:{en:"Machine Learning Specialization, Andrew Ng",de:"Machine Learning Specialization, Andrew Ng",fr:"Machine Learning Specialization, Andrew Ng"},
   nowSpeakT:{en:"Speaking",de:"Sprachen",fr:"Langues"},
@@ -808,26 +808,26 @@ const PROJECTS = [
            de:"Ein manuell annotierter Benchmark für die Wortübersetzung Deutsch→Kasachisch durch drei LLMs.",
            fr:"Un benchmark annoté manuellement de la traduction de mots allemand→kazakh par trois LLM."},
     stat:["1,800",{en:"model outputs",de:"Modellausgaben",fr:"sorties de modèles"}], cover:"95.0%",
-    ctx:{en:"Master's thesis dataset · began as a research internship at the Chair of Corpus and Computational Linguistics, FAU Erlangen-Nürnberg · CC BY 4.0",
-         de:"Datensatz der Masterarbeit · entstanden aus einem Forschungspraktikum am Lehrstuhl für Korpus- und Computerlinguistik, FAU Erlangen-Nürnberg · CC BY 4.0",
-         fr:"Jeu de données du mémoire de master · né d'un stage de recherche à la chaire de linguistique de corpus et computationnelle, FAU Erlangen-Nuremberg · CC BY 4.0"},
+    ctx:{en:"Research dataset · began as a research internship at the Chair of Corpus and Computational Linguistics, FAU Erlangen-Nürnberg · CC BY 4.0",
+         de:"Forschungsdatensatz · entstanden aus einem Forschungspraktikum am Lehrstuhl für Korpus- und Computerlinguistik, FAU Erlangen-Nürnberg · CC BY 4.0",
+         fr:"Jeu de données de recherche · né d'un stage de recherche à la chaire de linguistique de corpus et computationnelle, FAU Erlangen-Nuremberg · CC BY 4.0"},
     lead:{en:"600 German items, translated without context by ChatGPT, DeepSeek and Gemini, with a sample judged by two native speakers of Kazakh. To my knowledge, the first openly available lexical evaluation resource for this language pair.",
           de:"600 deutsche Einheiten, ohne Kontext übersetzt von ChatGPT, DeepSeek und Gemini; eine Stichprobe wurde von zwei kasachischen Muttersprachlerinnen und Muttersprachlern bewertet. Meines Wissens die erste frei verfügbare lexikalische Evaluationsressource für dieses Sprachpaar.",
           fr:"600 unités allemandes traduites hors contexte par ChatGPT, DeepSeek et Gemini, dont un échantillon a été évalué par deux locuteurs natifs du kazakh. À ma connaissance, la première ressource ouverte d'évaluation lexicale pour cette paire de langues."},
     kv:[["600",{en:"German items",de:"deutsche Einheiten",fr:"unités allemandes"}],["95.0%",{en:"judged correct",de:"als korrekt bewertet",fr:"jugées correctes"}],["p = 0.034",{en:"compounds harder",de:"Komposita schwieriger",fr:"composés plus difficiles"}]],
-    hl:{en:["Basis of my master's thesis and of the paper in preparation “Near the ceiling, not everywhere”",
+    hl:{en:["Basis of the paper in preparation “Near the ceiling, not everywhere”",
             "Seven-category error taxonomy developed during a 160-hour research internship at FAU (Jul – Aug 2026)",
             "Four item groups: general vocabulary, polysemy, medical terminology and compound nouns",
             "Errors cluster in compound nouns, mostly culture-bound institutional and idiomatic concepts",
             "Human evaluation reverses a pilot based on the models' own confidence ratings",
             "Kazakh renders German deverbal compounds as nominalised clauses: subject arguments trigger possessive agreement (51 of 51), object arguments almost never do (1 of 24)"],
-        de:["Grundlage meiner Masterarbeit und des Aufsatzes in Vorbereitung „Near the ceiling, not everywhere“",
+        de:["Grundlage des Aufsatzes in Vorbereitung „Near the ceiling, not everywhere“",
             "Fehlertaxonomie mit sieben Kategorien, entwickelt in einem 160-stündigen Forschungspraktikum an der FAU (Juli – Aug. 2026)",
             "Vier Gruppen: Allgemeinwortschatz, Polysemie, medizinische Fachsprache und Komposita",
             "Fehler häufen sich bei Komposita, vor allem bei kulturgebundenen institutionellen und idiomatischen Begriffen",
             "Die menschliche Bewertung kehrt das Ergebnis einer Pilotstudie um, die auf der Selbsteinschätzung der Modelle beruhte",
             "Das Kasachische gibt deutsche deverbale Komposita als nominalisierte Sätze wieder: Subjektargumente lösen Possessivkongruenz aus (51 von 51), Objektargumente fast nie (1 von 24)"],
-        fr:["Base de mon mémoire de master et de l'article en préparation « Near the ceiling, not everywhere »",
+        fr:["Base de l'article en préparation « Near the ceiling, not everywhere »",
             "Taxonomie d'erreurs en sept catégories, élaborée lors d'un stage de recherche de 160 heures à la FAU (juil. – août 2026)",
             "Quatre groupes : vocabulaire général, polysémie, terminologie médicale et noms composés",
             "Les erreurs se concentrent sur les noms composés, surtout les notions institutionnelles et idiomatiques propres à une culture",
@@ -999,9 +999,9 @@ const EDUCATION = [
   { yr:{en:"Sem. 3 · 2026/27",de:"3. Sem. · 2026/27",fr:"Sem. 3 · 2026/27"},
     title:{en:"EMLex · Semester 3",de:"EMLex · 3. Semester",fr:"EMLex · 3e semestre"},
     inst:{en:"Károli Gáspár University of the Reformed Church in Hungary, Budapest",de:"Károli-Gáspár-Universität der Reformierten Kirche in Ungarn, Budapest",fr:"Université Károli Gáspár de l'Église réformée de Hongrie, Budapest"},
-    detail:{en:"Master's thesis in progress: human evaluation of German–Kazakh lexical translation by large language models (600 items, two native-speaker annotators).",
-            de:"Masterarbeit in Arbeit: menschliche Evaluation der lexikalischen Übersetzung Deutsch–Kasachisch durch große Sprachmodelle (600 Einheiten, zwei muttersprachliche Annotatorinnen und Annotatoren).",
-            fr:"Mémoire de master en cours : évaluation humaine de la traduction lexicale allemand–kazakh par de grands modèles de langue (600 unités, deux annotateurs natifs)."},
+    detail:{en:"Research project: human evaluation of German–Kazakh lexical translation by large language models (600 items, two native-speaker annotators).",
+            de:"Forschungsprojekt: menschliche Evaluation der lexikalischen Übersetzung Deutsch–Kasachisch durch große Sprachmodelle (600 Einheiten, zwei muttersprachliche Annotatorinnen und Annotatoren).",
+            fr:"Projet de recherche : évaluation humaine de la traduction lexicale allemand–kazakh par de grands modèles de langue (600 unités, deux annotateurs natifs)."},
     tag:{en:"Now",de:"Aktuell",fr:"En cours"}, state:"now", logos:[["KRE","Károli Gáspár University of the Reformed Church in Hungary"]] },
   { yr:{en:"Jul – Aug 2026",de:"Juli – Aug. 2026",fr:"juil. – août 2026"},
     title:{en:"Research intern · Computational Corpus Linguistics",de:"Forschungspraktikum · Korpus- und Computerlinguistik",fr:"Stage de recherche · linguistique de corpus et computationnelle"},
