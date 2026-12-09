@@ -452,6 +452,10 @@ body{transition:background-color .4s ease,color .4s ease}
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
           <span class="hl-text">GitHub</span>
         </a>
+        <a class="hl-item" href="cv/Aibolova_CV.pdf" target="_blank" rel="noopener" aria-label="Academic CV (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          <span class="hl-text">CV · PDF</span>
+        </a>
       </div>
     </div>
     <figure class="hero-fig rise d2">
@@ -570,14 +574,14 @@ body{transition:background-color .4s ease,color .4s ease}
       <div class="sec-body">
         <h2 data-i18n-html="h2Research">Questions I'm <em>chasing.</em></h2>
         <ul class="interests">
-          <li data-i18n="int1">NLP for low-resource languages</li>
-          <li data-i18n="int2">LLM evaluation</li>
-          <li data-i18n="int3">Corpus building</li>
-          <li data-i18n="int4">Computational lexicography</li>
-          <li data-i18n="int5">Syntax of Turkic languages</li>
-          <li data-i18n="int6">Null subjects and agreement</li>
-          <li data-i18n="int7">Information structure</li>
-          <li data-i18n="int8">Language contact with Russian</li>
+          <li data-i18n="int1">German lexicography</li>
+          <li data-i18n="int2">Dialect and contact varieties of German</li>
+          <li data-i18n="int3">Computational lexicography</li>
+          <li data-i18n="int4">LLM evaluation</li>
+          <li data-i18n="int5">Corpus building</li>
+          <li data-i18n="int6">NLP for low-resource languages</li>
+          <li data-i18n="int7">German as a foreign language</li>
+          <li data-i18n="int8">Syntax and language contact in Turkic</li>
         </ul>
         <p class="d-h mono" style="margin-top:56px" data-i18n="writingH">Writing &amp; presentations</p>
         <ol class="writing" id="writing"></ol>
@@ -660,11 +664,11 @@ const UI = {
   navEdu:{en:"Education",de:"Werdegang",fr:"Parcours"},
   navRefs:{en:"References",de:"Referenzen",fr:"Références"},
   navContact:{en:"Contact",de:"Kontakt",fr:"Contact"},
-  kick1:{en:"NLP & language technology",de:"NLP & Sprachtechnologie",fr:"TAL & technologies du langage"},
+  kick1:{en:"Lexicography & language technology",de:"Lexikographie & Sprachtechnologie",fr:"Lexicographie & technologies du langage"},
   kick2:{en:"Python · LLM evaluation · XML/TEI",de:"Python · LLM-Evaluation · XML/TEI",fr:"Python · évaluation de LLM · XML/TEI"},
-  statement:{en:"I build NLP pipelines, language datasets and LLM evaluations, <b>with a focus on low-resource Turkic languages and lexical data.</b>",
-             de:"Ich entwickle NLP-Pipelines, Sprachdatensätze und LLM-Evaluationen, <b>mit Schwerpunkt auf ressourcenarmen Turksprachen und lexikalischen Daten.</b>",
-             fr:"Je conçois des pipelines de TAL, des jeux de données linguistiques et des évaluations de LLM, <b>avec un accent sur les langues turciques peu dotées et les données lexicales.</b>"},
+  statement:{en:"I build lexical datasets, NLP pipelines and LLM evaluations, <b>from German dialect dictionaries to low-resource Turkic languages.</b>",
+             de:"Ich entwickle lexikalische Datensätze, NLP-Pipelines und LLM-Evaluationen, <b>von deutschen Dialektwörterbüchern bis zu ressourcenarmen Turksprachen.</b>",
+             fr:"Je conçois des données lexicales, des pipelines de TAL et des évaluations de LLM, <b>des dictionnaires dialectaux allemands aux langues turciques peu dotées.</b>"},
   ctaWork:{en:"Selected work",de:"Ausgewählte Projekte",fr:"Projets choisis"},
   portrait:{en:"Portrait",de:"Porträt",fr:"Portrait"},
   nowLabel:{en:"Now",de:"Aktuell",fr:"En ce moment"},
@@ -719,14 +723,14 @@ const UI = {
   about:{en:"About the course ↗",de:"Zum Kurs ↗",fr:"Voir le cours ↗"},
   secResearch:{en:"Research",de:"Forschung",fr:"Recherche"},
   h2Research:{en:"Questions I'm <em>chasing.</em>",de:"Fragen, die mich <em>antreiben.</em>",fr:"Les questions qui <em>m'animent.</em>"},
-  int1:{en:"NLP for low-resource languages",de:"NLP für ressourcenarme Sprachen",fr:"TAL pour les langues peu dotées"},
-  int2:{en:"LLM evaluation",de:"LLM-Evaluation",fr:"Évaluation de LLM"},
-  int3:{en:"Corpus building",de:"Korpusaufbau",fr:"Constitution de corpus"},
-  int4:{en:"Computational lexicography",de:"Computerlexikographie",fr:"Lexicographie computationnelle"},
-  int5:{en:"Syntax of Turkic languages",de:"Syntax der Turksprachen",fr:"Syntaxe des langues turciques"},
-  int6:{en:"Null subjects and agreement",de:"Nullsubjekte und Kongruenz",fr:"Sujets nuls et accord"},
-  int7:{en:"Information structure",de:"Informationsstruktur",fr:"Structure informationnelle"},
-  int8:{en:"Language contact with Russian",de:"Sprachkontakt mit dem Russischen",fr:"Contact de langues avec le russe"},
+  int1:{en:"German lexicography",de:"Deutsche Lexikographie",fr:"Lexicographie de l'allemand"},
+  int2:{en:"Dialect and contact varieties of German",de:"Dialekte und Kontaktvarietäten des Deutschen",fr:"Dialectes et variétés de contact de l'allemand"},
+  int3:{en:"Computational lexicography",de:"Computerlexikographie",fr:"Lexicographie computationnelle"},
+  int4:{en:"LLM evaluation",de:"LLM-Evaluation",fr:"Évaluation de LLM"},
+  int5:{en:"Corpus building",de:"Korpusaufbau",fr:"Constitution de corpus"},
+  int6:{en:"NLP for low-resource languages",de:"NLP für ressourcenarme Sprachen",fr:"TAL pour les langues peu dotées"},
+  int7:{en:"German as a foreign language",de:"Deutsch als Fremdsprache",fr:"Allemand langue étrangère"},
+  int8:{en:"Syntax and language contact in Turkic",de:"Syntax und Sprachkontakt in Turksprachen",fr:"Syntaxe et contact de langues en turcique"},
   writingH:{en:"Writing & presentations",de:"Publikationen & Vorträge",fr:"Publications & communications"},
   secEdu:{en:"Education & experience",de:"Studium & Erfahrung",fr:"Formation & expérience"},
   h2Edu:{en:"Budapest, Nancy, Erlangen, <em>Almaty.</em>",de:"Budapest, Nancy, Erlangen, <em>Almaty.</em>",fr:"Budapest, Nancy, Erlangen, <em>Almaty.</em>"},
@@ -1018,6 +1022,15 @@ const EDUCATION = [
     inst:{en:"Friedrich-Alexander-Universität Erlangen-Nürnberg · home institution",de:"Friedrich-Alexander-Universität Erlangen-Nürnberg · Heimatuniversität",fr:"Friedrich-Alexander-Universität Erlangen-Nuremberg · université d'attache"},
     detail:{en:"Start of the European Master in Lexicography, an Erasmus Mundus Joint Master.",de:"Beginn des Europäischen Masters für Lexikographie, eines Erasmus Mundus Joint Masters.",fr:"Début du Master européen en lexicographie, un master conjoint Erasmus Mundus."},
     tag:{en:"Germany",de:"Deutschland",fr:"Allemagne"}, logos:[["FAU","Friedrich-Alexander-Universität Erlangen-Nürnberg"]] },
+  { yr:{en:"Jan – Mar 2025",de:"Jan. – März 2025",fr:"janv. – mars 2025"},
+    title:{en:"Teaching practicum · English and German",de:"Schulpraktikum · Englisch und Deutsch",fr:"Stage d'enseignement · anglais et allemand"},
+    inst:{en:"School-Gymnasium No. 6, Almaty · one of four practicums, all graded A/A−",de:"Schulgymnasium Nr. 6, Almaty · eines von vier Praktika, alle mit A/A− bewertet",fr:"École-gymnase n° 6, Almaty · l'un de quatre stages, tous notés A/A−"},
+    detail:{en:"Planned and taught English and German lessons to school classes.",de:"Planung und Durchführung von Englisch- und Deutschstunden in Schulklassen.",fr:"Préparation et animation de cours d'anglais et d'allemand en classe."},
+    tag:{en:"Teaching",de:"Lehre",fr:"Enseignement"} },
+  { yr:{en:"2022 – 2025",de:"2022 – 2025",fr:"2022 – 2025"},
+    title:{en:"Online tutor · English and German",de:"Online-Lehrkraft · Englisch und Deutsch",fr:"Enseignante en ligne · anglais et allemand"},
+    inst:{en:"Adult professionals, mainly engineers · evening lessons alongside full-time study",de:"Berufstätige Erwachsene, vor allem Ingenieurinnen und Ingenieure · Abendunterricht neben dem Vollzeitstudium",fr:"Adultes en activité, surtout des ingénieurs · cours du soir en parallèle des études à temps plein"},
+    tag:{en:"Teaching",de:"Lehre",fr:"Enseignement"} },
   { yr:{en:"2021 – 2025",de:"2021 – 2025",fr:"2021 – 2025"},
     title:{en:"BEd, Teacher of Two Foreign Languages (English and German)",de:"Bachelor of Education, Lehramt für zwei Fremdsprachen (Englisch und Deutsch)",fr:"Licence en éducation, enseignement de deux langues étrangères (anglais et allemand)"},
     inst:{en:"Ablai Khan Kazakh University of International Relations and World Languages, Almaty",de:"Kasachische Ablai-Khan-Universität für Internationale Beziehungen und Weltsprachen, Almaty",fr:"Université kazakhe Ablaï Khan des relations internationales et des langues du monde, Almaty"},
